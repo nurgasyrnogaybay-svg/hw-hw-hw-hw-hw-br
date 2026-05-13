@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clock App</title>
+  </head>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #1a1a2e;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      font-family: sans-serif;
+    }
+    .header {
+      display: flex;
+      justify-content: space-around;
+      padding: 20px;
+      background-color: #16213e;
+    }
+    .header p {
+      cursor: pointer;
+      font-size: 18px;
+      padding: 10px;
+    }
+    .header p:hover {
+      color: lightblue;
+    }
+    .center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 60vh;
+    }
+    #time {
+      font-size: 100px;
+      font-weight: bold;
+    }
+    #city {
+      font-size: 20px;
+      letter-spacing: 3px;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-around;
+      background-color: white;
+      color: black;
+      padding: 30px;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: gray;
+    }
+    .value {
+      font-size: 30px;
+      font-weight: bold;
+    }
+  </style>
+  <body>
+    <div class="header">
+      <p id="london">London</p>
+      <p id="paris">Paris</p>
+      <p id="moscow">Moscow</p>
+      <p id="newYork">New York</p>
+      <p id="mecca">Mecca</p>
+    </div>
+    <div class="center">
+      <p id="time"></p>
+      <p id="city"></p>
+    </div>
+    <div class="footer">
+      <div class="col">
+        <p class="label">TIMEZONE</p>
+        <p style="color: black" class="value" id="timezone"></p>
+      </div>
+      <div class="col">
+        <p class="label">DAY OF WEEK</p>
+        <p style="color: black" class="value" id="dayOfWeek"></p>
+      </div>
+      <div class="col">
+        <p class="label">DAY OF YEAR</p>
+        <p style="color: black" class="value" id="dayOfYear"></p>
+      </div>
+      <div class="col">
+        <p class="label">WEEK NUMBER</p>
+        <p style="color: black" class="value" id="weekNumber"></p>
+      </div>
+      <div class="col">
+        <p class="label">TEMPERATURE</p>
+        <p style="color: black" class="value" id="temp"></p>
+      </div>
+    </div>
+  </body>
+  <script>
+    const url = "./data.json";
+    const time = document.getElementById("time");
+    const city = document.getElementById("city");
+    const timezone = document.getElementById("timezone");
+    const dayOfWeek = document.getElementById("dayOfWeek");
+    const dayOfYear = document.getElementById("dayOfYear");
+    const weekNumber = document.getElementById("weekNumber");
+    const temp = document.getElementById("temp");
+    async function addInfoLondon() {
+      const response = await fetch(url);
+      const data = await response.json();
+      time.innerText = "12:30";
+      city.innerText = data[0].name;
+      timezone.innerText = data[0].timezone;
+      dayOfWeek.innerText = "wednesday";
+      dayOfYear.innerText = "265";
+      weekNumber.innerText = "86";
+      temp.innerText = "12C";
+    }
+    async function addInfoParis() {
+      const response = await fetch(url);
+      const data = await response.json();
+      time.innerText = "14:30";
+      city.innerText = data[1].name;
+      timezone.innerText = data[1].timezone;
+      dayOfWeek.innerText = "wednesday";
+      dayOfYear.innerText = "265";
+      weekNumber.innerText = "86";
+      temp.innerText = "12C";
+    }
+    async function addInfoMoscow() {
+      const response = await fetch(url);
+      const data = await response.json();
+      time.innerText = "17:45";
+      city.innerText = data[2].name;
+      timezone.innerText = data[2].timezone;
+      dayOfWeek.innerText = "wednesday";
+      dayOfYear.innerText = "265";
+      weekNumber.innerText = "86";
+      temp.innerText = "12C";
+    }
+    async function addInfoNewYork() {
+      const response = await fetch(url);
+      const data = await response.json();
+      time.innerText = "10:20";
+      city.innerText = data[3].name;
+      timezone.innerText = data[3].timezone;
+      dayOfWeek.innerText = "wednesday";
+      dayOfYear.innerText = "265";
+      weekNumber.innerText = "86";
+      temp.innerText = "12C";
+    }
+    async function addInfoMecca() {
+      const response = await fetch(url);
+      const data = await response.json();
+      time.innerText = "7:25";
+      city.innerText = data[4].name;
+      timezone.innerText = data[4].timezone;
+      dayOfWeek.innerText = "wednesday";
+      dayOfYear.innerText = "265";
+      weekNumber.innerText = "86";
+      temp.innerText = "12C";
+    }
+    document.getElementById("london").addEventListener("click", addInfoLondon);
+    document.getElementById("paris").addEventListener("click", addInfoParis);
+    document.getElementById("moscow").addEventListener("click", addInfoMoscow);
+    document
+      .getElementById("newYork")
+      .addEventListener("click", addInfoNewYork);
+    document.getElementById("mecca").addEventListener("click", addInfoMecca);
+  </script>
+</html>

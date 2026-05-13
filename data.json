@@ -1,0 +1,27 @@
+[
+  {
+    "name": "London",
+    "timezone": "Europe/London",
+    "weather": "London"
+  },
+  {
+    "name": "Paris",
+    "timezone": "Europe/Paris",
+    "weather": "Paris"
+  },
+  {
+    "name": "Moscow",
+    "timezone": "Europe/Moscow",
+    "weather": "Moscow"
+  },
+  {
+    "name": "New York",
+    "timezone": "America/New_York",
+    "weather": "New York"
+  },
+  {
+    "name": "Mecca",
+    "timezone": "Asia/Riyadh",
+    "weather": "Mecca"
+  }
+]
